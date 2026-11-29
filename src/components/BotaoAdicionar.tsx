@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useCarrinho } from "./ProvedorCarrinho";
 import { carrinhoLimites } from "@/lib/marca";
 import type { Produto } from "@/lib/catalogo";
+import { IconeCarrinhoMais } from "./IconeCarrinhoMais";
 
 export function BotaoAdicionar({ produto }: { produto: Produto }) {
   const { adicionar } = useCarrinho();
@@ -31,9 +32,10 @@ export function BotaoAdicionar({ produto }: { produto: Produto }) {
       <button
         type="button"
         onClick={() => adicionar(produto.slug, quantidade)}
-        className="bg-foreground px-8 py-3 text-sm font-semibold text-[#eae9e5] transition-colors hover:bg-accent-hover sm:mb-0.5"
+        className="inline-flex cursor-pointer items-center gap-2 self-start rounded-full bg-foreground px-5 py-2.5 text-sm font-semibold text-[#eae9e5] transition-colors hover:bg-accent-hover active:scale-[0.98] sm:mb-0.5"
       >
-        Adicionar ao carrinho
+        <IconeCarrinhoMais tamanho={16} />
+        Comprar
       </button>
     </div>
   );
